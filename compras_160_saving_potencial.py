@@ -1,5 +1,7 @@
 # compras_160_saving_potencial.py
 
+
+
 # ============================================================
 # CRIAÇÃO DA TABELA TB_SAVING_POTENCIAL
 # ============================================================
@@ -23,7 +25,23 @@ def run(caminho_banco):
 
         CREATE TABLE tb_saving_potencial AS
 
-        WITH ultimo_preco AS (
+        WITH base_filtrada AS (
+
+            SELECT
+                codigo_produto,
+                codigo_fornecedor,
+                ano_mes,
+                custo_medio
+
+            FROM tb_produto_fornecedor_mes
+
+            WHERE
+                custo_medio > 0
+                AND ano_mes IS NOT NULL
+
+        ),
+
+        ultimo_preco AS (
 
             SELECT *
 
@@ -50,7 +68,7 @@ def run(caminho_banco):
 
                     ) AS rn
 
-                FROM tb_produto_fornecedor_mes
+                FROM base_filtrada
 
             )
 
@@ -91,7 +109,7 @@ def run(caminho_banco):
 
                     ) AS rn
 
-                FROM tb_produto_fornecedor_mes
+                FROM base_filtrada
 
             )
 

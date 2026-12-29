@@ -73,93 +73,42 @@ def run(
 
         introducao = (
             "Your Purchasing Intelligence report "
-            "is ready and attached for your review. "
-            
+            "is ready and attached for your review."
         )
-
-    else:
-
-        saudacao = f"Olá, {primeiro_nome}!"
-
-        introducao = (
-            "O relatório do módulo "
-            "Compras Inteligência foi processado "
-            "com sucesso e já está disponível para análise."
-        )
-
-
-
-    if idioma.upper() == "EN":
 
         assunto = (
             "Purchasing Intelligence - "
             "Report Available"
         )
 
-    else:
-
-        assunto = (
-            "Compras Inteligência - "
-            "Relatório Disponível"
-        )
-
-
-
-    if idioma.upper() == "EN":
-
         planilha = (
             "The workbook brings together the key metrics, "
             "cost trends, and potential opportunities "
-            "identified over the evaluated period, organized across: "
-            
+            "identified over the evaluated period."
         )
 
         conteudo_relatorio = (
-            "•	Overview & Trends: Executive Summary, Monthly Purchases, and Price Variation<br> "
-            "•	Spend Concentration: Top Suppliers, ABC Suppliers, Top Products, Product Database, and ABC Products<br>"
-            "•	Opportunities & History: Top Opportunities, Savings Opportunities, and Historical Evolution"
+            "The report includes:"
         )
 
         historico = (
-            "The Historical Evolution worksheet presents the chronological purchasing history by item, allowing analysis of supplier evolution, unit cost evolution, purchased quantities and total amounts throughout the evaluated period."
+            "The Historical Evolution worksheet presents the chronological "
+            "purchasing history by item, allowing analysis of supplier evolution, "
+            "unit cost evolution, purchased quantities and total amounts "
+            "throughout the evaluated period."
         )
 
-
-
-    else:
-
-        planilha = (
-            "A planilha Excel segue anexada contendo "
-            "os principais indicadores, análises e oportunidades "
-            "identificadas no período avaliado."
+        nota_metodologia = (
+            "<strong>Methodology note:</strong> opportunities compare the most "
+            "recent unit cost against the lowest historical cost recorded for the "
+            "same SKU over the evaluated period (regardless of supplier), acting "
+            "as a single triage list before renegotiation, quoting, or master-data checks."
         )
-
-        conteudo_relatorio = (
-            "O relatório contém:"
-        )
-
-        historico = (
-            "A aba Evolução Histórica apresenta o histórico cronológico das compras por item, permitindo analisar a evolução dos fornecedores, dos custos unitários, das quantidades adquiridas e dos valores totais comprados ao longo do período avaliado."
-        )
-
-
-    if idioma.upper() == "EN":
 
         texto_anomalia = (
             "Please keep in mind that opportunities flagged "
             "as ANOMALY may stem from:"
         )
-
-    else:
-
-        texto_anomalia = (
-            "Algumas oportunidades classificadas "
-            "como ANOMALIA podem decorrer de:"
-        )
-
-
-
-    if idioma.upper() == "EN":
 
         aba_1 = "Executive Summary"
         aba_2 = "Monthly Purchases"
@@ -173,7 +122,63 @@ def run(
         aba_10 = "Price Variation"
         aba_11 = "Historical Evolution"
 
+        recomendacao = (
+            "We recommend evaluating each opportunity "
+            "before making negotiation decisions."
+        )
+
+        encerramento = "Best regards,"
+
+        anomalia_1 = "Differences in unit of measure"
+        anomalia_2 = "Packaging differences"
+        anomalia_3 = "Specific commercial conditions"
+        anomalia_4 = "Promotional purchases"
+        anomalia_5 = "Potential master data inconsistencies"
+
     else:
+
+        saudacao = f"Olá, {primeiro_nome}!"
+
+        introducao = (
+            "O relatório do módulo "
+            "Compras Inteligência foi processado "
+            "com sucesso e já está disponível para análise."
+        )
+
+        assunto = (
+            "Compras Inteligência - "
+            "Relatório Disponível"
+        )
+
+        planilha = (
+            "A planilha Excel segue anexada contendo "
+            "os principais indicadores, análises e oportunidades "
+            "identificadas no período avaliado."
+        )
+
+        conteudo_relatorio = (
+            "O relatório contém:"
+        )
+
+        historico = (
+            "A aba Evolução Histórica apresenta o histórico cronológico das "
+            "compras por item, permitindo analisar a evolução dos fornecedores, "
+            "dos custos unitários, das quantidades adquiridas e dos valores totais "
+            "comprados ao longo do período avaliado."
+        )
+
+        nota_metodologia = (
+            "<strong>Metodologia de referência:</strong> as oportunidades comparam "
+            "o último custo pago com o menor custo histórico registrado para o mesmo "
+            "código de item no período avaliado (independentemente do fornecedor), "
+            "servindo como lista única de triagem antes de renegociar, cotar ou "
+            "validar cadastros."
+        )
+
+        texto_anomalia = (
+            "Algumas oportunidades classificadas "
+            "como ANOMALIA podem decorrer de:"
+        )
 
         aba_1 = "Resumo Executivo"
         aba_2 = "Compras Mensais"
@@ -187,55 +192,18 @@ def run(
         aba_10 = "Variação de Preços"
         aba_11 = "Evolução Histórica"
 
-
-    if idioma.upper() == "EN":
-
-        recomendacao = (
-            "We recommend evaluating each opportunity "
-            "before making negotiation decisions."
-        )
-
-    else:
-
         recomendacao = (
             "Recomendamos avaliar cada oportunidade "
             "antes de tomar decisões de negociação."
         )
 
-    if idioma.upper() == "EN":
-
-        encerramento = "Best regards,"
-
-    else:
-
         encerramento = "Atenciosamente,"
 
-    if idioma.upper() == "EN":
-
-        anomalia_1 = "Differences in unit of measure"
-
-        anomalia_2 = "Packaging differences"
-
-        anomalia_3 = "Specific commercial conditions"
-
-        anomalia_4 = "Promotional purchases"
-
-        anomalia_5 = "Potential master data inconsistencies"
-
-    else:
-
         anomalia_1 = "Diferenças de unidade de medida"
-
         anomalia_2 = "Diferenças de embalagem"
-
         anomalia_3 = "Condições comerciais específicas"
-
         anomalia_4 = "Compras promocionais"
-
         anomalia_5 = "Possíveis inconsistências cadastrais"
-
-
-
 
     payload = {
 
@@ -288,36 +256,37 @@ def run(
                    color:#333;'>
 
             <li>{aba_1}</li>
-
             <li>{aba_2}</li>
-
             <li>{aba_3}</li>
-
             <li>{aba_4}</li>
-
             <li>{aba_5}</li>
-
             <li>{aba_6}</li>
-            
             <li>{aba_7}</li>
-
             <li>{aba_8}</li>
-
             <li>{aba_9}</li>
-
             <li>{aba_10}</li>
-
             <li>{aba_11}</li>
-            
-            
 
         </ul>
-        
-        <ul>
-        {historico}
-        
-        </ul>
-        
+
+        <p style='font-family:Arial;
+                  font-size:15px;
+                  color:#333;'>
+
+            {historico}
+
+        </p>
+
+        <p style='font-family:Arial;
+                  font-size:15px;
+                  color:#333;
+                  background-color:#f4f6f9;
+                  padding:10px 12px;
+                  border-left:4px solid #1F4E78;'>
+
+            {nota_metodologia}
+
+        </p>
 
         <p style='font-family:Arial;
                   font-size:15px;
@@ -332,25 +301,19 @@ def run(
                    color:#333;'>
 
             <li>{anomalia_1}</li>
-
             <li>{anomalia_2}</li>
-
             <li>{anomalia_3}</li>
-
             <li>{anomalia_4}</li>
-
             <li>{anomalia_5}</li>
 
         </ul>
-
-
-
 
         <p style='font-family:Arial;
                   font-size:15px;
                   color:#333;'>
 
             {recomendacao}
+
         </p>
 
         <p style='font-family:Arial;

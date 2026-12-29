@@ -23,147 +23,78 @@ def run(caminho_banco):
 
         CREATE TABLE tb_resumo_saving AS
 
-        WITH resumo AS (
-
-            SELECT
-
-                COUNT(*)
-                    AS oportunidades_totais,
-
-                COUNT(
-                    CASE
-                        WHEN status = 'NORMAL'
-                        THEN 1
-                    END
-                ) AS qtd_normal,
-
-                COUNT(
-                    CASE
-                        WHEN status = 'ATENCAO'
-                        THEN 1
-                    END
-                ) AS qtd_atencao,
-
-                COUNT(
-                    CASE
-                        WHEN status = 'ANOMALIA'
-                        THEN 1
-                    END
-                ) AS qtd_anomalia,
-
-                SUM(saving_absoluto)
-                    AS saving_total,
-
-                AVG(saving_absoluto)
-                    AS saving_medio
-
-            FROM tb_saving_potencial
-
-        ),
-
-        maior_saving AS (
-
-            SELECT
-
-                saving_absoluto
-
-            FROM tb_saving_potencial
-
-            ORDER BY saving_absoluto DESC
-
-            LIMIT 1
-
-        ),
-
-        maior_normal AS (
-
-            SELECT
-
-                saving_absoluto
-
-            FROM tb_saving_potencial
-
-            WHERE status = 'NORMAL'
-
-            ORDER BY saving_absoluto DESC
-
-            LIMIT 1
-
-        ),
-
-        maior_atencao AS (
-
-            SELECT
-
-                saving_absoluto
-
-            FROM tb_saving_potencial
-
-            WHERE status = 'ATENCAO'
-
-            ORDER BY saving_absoluto DESC
-
-            LIMIT 1
-
-        ),
-
-        maior_anomalia AS (
-
-            SELECT
-
-                saving_absoluto
-
-            FROM tb_saving_potencial
-
-            WHERE status = 'ANOMALIA'
-
-            ORDER BY saving_absoluto DESC
-
-            LIMIT 1
-
-        )
-
         SELECT
 
-            r.oportunidades_totais,
+            COUNT(*)
+                AS oportunidades_totais,
 
-            r.qtd_normal,
+            COUNT(
+                CASE
+                    WHEN status = 'NORMAL'
+                    THEN 1
+                END
+            ) AS qtd_normal,
 
-            r.qtd_atencao,
+            COUNT(
+                CASE
+                    WHEN status = 'ATENCAO'
+                    THEN 1
+                END
+            ) AS qtd_atencao,
 
-            r.qtd_anomalia,
+            COUNT(
+                CASE
+                    WHEN status = 'ANOMALIA'
+                    THEN 1
+                END
+            ) AS qtd_anomalia,
 
             ROUND(
-                r.saving_total,
+                COALESCE(SUM(saving_absoluto), 0),
                 2
             ) AS saving_total,
 
             ROUND(
-                r.saving_medio,
+                COALESCE(AVG(saving_absoluto), 0),
                 2
             ) AS saving_medio,
 
-            m.saving_absoluto
-                AS maior_saving,
+            COALESCE(
+                MAX(saving_absoluto),
+                0
+            ) AS maior_saving,
 
-            n.saving_absoluto
-                AS maior_saving_normal,
+            COALESCE(
+                MAX(
+                    CASE
+                        WHEN status = 'NORMAL'
+                        THEN saving_absoluto
+                    END
+                ),
+                0
+            ) AS maior_saving_normal,
 
-            a.saving_absoluto
-                AS maior_saving_atencao,
+            COALESCE(
+                MAX(
+                    CASE
+                        WHEN status = 'ATENCAO'
+                        THEN saving_absoluto
+                    END
+                ),
+                0
+            ) AS maior_saving_atencao,
 
-            x.saving_absoluto
-                AS maior_saving_anomalia
+            COALESCE(
+                MAX(
+                    CASE
+                        WHEN status = 'ANOMALIA'
+                        THEN saving_absoluto
+                    END
+                ),
+                0
+            ) AS maior_saving_anomalia
 
-        FROM resumo r
-
-        CROSS JOIN maior_saving m
-
-        CROSS JOIN maior_normal n
-
-        CROSS JOIN maior_atencao a
-
-        CROSS JOIN maior_anomalia x
+        FROM tb_saving_potencial
 
     """)
 
